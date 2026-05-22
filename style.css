@@ -1,0 +1,447 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0b1020;
+overflow:hidden;
+color:white;
+}
+
+/* ===== FONDO ===== */
+
+#gameContainer{
+width:100vw;
+height:100vh;
+position:relative;
+background:
+radial-gradient(circle at center,#166534 0%,#14532d 60%,#0f3f23 100%);
+}
+
+/* ===== MESA ===== */
+
+#table{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:92%;
+height:88%;
+background:#166534;
+border-radius:35px;
+border:12px solid #3b2a1a;
+box-shadow:
+inset 0 0 40px rgba(0,0,0,.6),
+0 0 50px rgba(0,0,0,.7);
+overflow:hidden;
+}
+
+/* ===== TABLERO ===== */
+
+#board{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+display:flex;
+align-items:center;
+gap:3px;
+flex-wrap:wrap;
+max-width:75%;
+justify-content:center;
+padding:20px;
+border-radius:20px;
+background:rgba(0,0,0,.15);
+min-height:120px;
+}
+
+/* ===== FICHAS ===== */
+
+.domino{
+width:50px;
+height:100px;
+background:#f8f4e8;
+border-radius:10px;
+border:2px solid black;
+display:flex;
+flex-direction:column;
+position:relative;
+cursor:pointer;
+transition:.2s;
+box-shadow:
+0 4px 10px rgba(0,0,0,.4),
+inset 0 0 10px rgba(255,255,255,.5);
+}
+
+.domino:hover{
+transform:translateY(-6px) scale(1.05);
+}
+
+.domino.horizontal{
+width:100px;
+height:50px;
+flex-direction:row;
+}
+
+.half{
+flex:1;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+grid-template-rows:repeat(3,1fr);
+padding:4px;
+}
+
+.horizontal .half{
+border-right:2px solid black;
+}
+
+.domino:not(.horizontal) .half:first-child{
+border-bottom:2px solid black;
+}
+
+.dot{
+width:8px;
+height:8px;
+background:black;
+border-radius:50%;
+align-self:center;
+justify-self:center;
+}
+
+/* ===== FICHAS OCULTAS ===== */
+
+.hiddenDomino{
+width:40px;
+height:75px;
+background:#111827;
+border:2px solid #cbd5e1;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,.4);
+}
+
+.hidden-horizontal{
+width:75px;
+height:40px;
+}
+
+/* ===== MANOS ===== */
+
+#topHand,
+#bottomHand{
+position:absolute;
+display:flex;
+gap:5px;
+left:50%;
+transform:translateX(-50%);
+}
+
+#topHand{
+top:25px;
+}
+
+#bottomHand{
+bottom:25px;
+}
+
+#leftHand,
+#rightHand{
+position:absolute;
+display:flex;
+flex-direction:column;
+gap:5px;
+top:50%;
+transform:translateY(-50%);
+}
+
+#leftHand{
+left:20px;
+}
+
+#rightHand{
+right:20px;
+}
+
+/* ===== NOMBRES ===== */
+
+.player-name{
+position:absolute;
+font-size:20px;
+font-weight:bold;
+background:rgba(0,0,0,.5);
+padding:10px 20px;
+border-radius:15px;
+backdrop-filter:blur(5px);
+}
+
+#topPlayer{
+top:120px;
+left:50%;
+transform:translateX(-50%);
+}
+
+#leftPlayer{
+left:120px;
+top:50%;
+transform:translateY(-50%);
+}
+
+#rightPlayer{
+right:120px;
+top:50%;
+transform:translateY(-50%);
+}
+
+#bottomPlayer{
+bottom:130px;
+left:50%;
+transform:translateX(-50%);
+}
+
+/* ===== BOTONES ===== */
+
+#controls{
+position:absolute;
+left:30px;
+bottom:30px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.control-btn{
+padding:16px 24px;
+border:none;
+border-radius:15px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+}
+
+.control-btn:hover{
+transform:scale(1.05);
+}
+
+#drawBtn{
+background:#2563eb;
+color:white;
+}
+
+#passBtn{
+background:#111827;
+color:white;
+}
+
+.control-btn:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+
+/* ===== MENSAJE ===== */
+
+#message{
+position:absolute;
+left:50%;
+bottom:15px;
+transform:translateX(-50%);
+background:black;
+padding:18px 35px;
+border-radius:20px;
+font-size:22px;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+/* ===== LOGIN ===== */
+
+#loginScreen{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+z-index:1000;
+}
+
+.login-box{
+background:#1e293b;
+padding:40px;
+border-radius:25px;
+width:380px;
+text-align:center;
+box-shadow:0 0 40px rgba(0,0,0,.5);
+}
+
+/* ===== LOGIN DIVERTIDO ===== */
+
+.welcome-title{
+font-size:38px;
+margin-top:20px;
+margin-bottom:10px;
+color:white;
+text-shadow:
+0 0 10px #22c55e,
+0 0 20px #22c55e,
+0 0 40px #22c55e;
+animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+opacity:.9;
+margin-bottom:25px;
+font-size:18px;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+#playerNameInput{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.12);
+border:2px solid rgba(255,255,255,.2);
+color:white;
+font-size:18px;
+outline:none;
+transition:.3s;
+box-shadow:
+inset 0 0 10px rgba(255,255,255,.1);
+}
+
+#playerNameInput::placeholder{
+color:#cbd5e1;
+}
+
+#playerNameInput:focus{
+border-color:#22c55e;
+background:rgba(255,255,255,.18);
+box-shadow:
+0 0 15px #22c55e,
+0 0 30px rgba(34,197,94,.5),
+inset 0 0 15px rgba(255,255,255,.2);
+transform:scale(1.03);
+}
+
+.login-box button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#22c55e;
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+transition:.3s;
+box-shadow:0 0 20px rgba(34,197,94,.4);
+}
+
+.login-box button:hover{
+transform:scale(1.05);
+box-shadow:
+0 0 20px #22c55e,
+0 0 40px rgba(34,197,94,.6);
+}
+
+/* ===== MINI DOMINO ===== */
+
+.domino-logo{
+display:flex;
+justify-content:center;
+margin-bottom:10px;
+}
+
+.mini-domino{
+width:90px;
+height:45px;
+background:#f8f4e8;
+border-radius:10px;
+display:flex;
+overflow:hidden;
+border:3px solid black;
+box-shadow:
+0 0 20px rgba(255,255,255,.3),
+0 0 40px rgba(34,197,94,.4);
+animation:floatDomino 2s ease-in-out infinite;
+}
+
+.mini-half{
+flex:1;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+gap:4px;
+padding:5px;
+}
+
+.mini-half:first-child{
+border-right:3px solid black;
+}
+
+.mini-dot{
+width:8px;
+height:8px;
+background:black;
+border-radius:50%;
+}
+
+@keyframes floatDomino{
+0%{
+transform:translateY(0px) rotate(0deg);
+}
+50%{
+transform:translateY(-5px) rotate(2deg);
+}
+100%{
+transform:translateY(0px) rotate(0deg);
+}
+}
+
+/* ===== RESULTADO ===== */
+
+#resultModal{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-box{
+background:white;
+color:black;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:400px;
+}
+
+.modal-box h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.modal-box button{
+padding:14px 25px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
